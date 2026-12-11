@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Harkhuf Updater</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: #000000;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+.bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.float-box {
+    position: absolute;
+    border: 1px solid rgba(163, 38, 42, 0.08);
+    border-radius: 6px;
+    background: rgba(163, 38, 42, 0.015);
+    transform: rotate(45deg);
+    animation: drift linear infinite;
+}
+@keyframes drift {
+    0%   { transform: translateY(105vh) rotate(45deg) scale(0.85); opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { transform: translateY(-15vh) rotate(45deg) scale(1.05); opacity: 0; }
+}
+
+.center {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 26px; width: 224px;
+}
+
+.ring-wrap { width: 54px; height: 54px; filter: drop-shadow(0 0 22px rgba(163, 38, 42, 0.18)); }
+.ring-track { fill: none; stroke: rgba(239, 230, 213, 0.08); stroke-width: 2.5; }
+.ring-progress { fill: none; stroke: #A3262A; stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 151; stroke-dashoffset: 151; transition: stroke-dashoffset 0.5s cubic-bezier(0.33, 1, 0.68, 1); transform: rotate(-90deg); transform-origin: 27px 27px; }
+.ring-check { fill: none; stroke: #EFE6D5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 0.5s cubic-bezier(0.33, 1, 0.68, 1); }
+.ring-check.drawn { stroke-dashoffset: 0; }
+.ring-dot { fill: #D4A359; r: 3; opacity: 0; transition: opacity 0.5s ease; }
+.ring-dot.active { opacity: 1; animation: dotPulse 2s ease-in-out infinite; }
+@keyframes dotPulse { 0%, 100% { r: 2.5; opacity: 0.45; } 50% { r: 3.8; opacity: 1; } }
+
+.brand { font-size: 10px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: rgba(239, 230, 213, 0.6); }
+
+.bar-wrap { width: 100%; }
+.bar-track { width: 100%; height: 4px; background: rgba(239, 230, 213, 0.08); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #A3262A, #D4A359); border-radius: 3px; transition: width 0.5s cubic-bezier(0.33, 1, 0.68, 1); }
+.pct { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(239, 230, 213, 0); transition: color 0.4s ease; margin-top: 8px; text-align: center; letter-spacing: 1px; }
+.pct.visible { color: rgba(239, 230, 213, 0.55); }
+
+.retry-area { min-height: 28px; display: flex; align-items: center; justify-content: center; }
+.retry-text { font-size: 10px; font-weight: 600; letter-spacing: 2px; color: rgba(212, 163, 89, 0); transition: color 0.4s ease; cursor: default; pointer-events: none; padding: 10px 20px; text-transform: uppercase; }
+.retry-text.visible { color: rgba(212, 163, 89, 0.75); cursor: pointer; pointer-events: auto; animation: breathe 2.5s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+.error-mode .bar-fill { background: #EF4444; }
+.error-mode .ring-progress { stroke: #EF4444; }
+</style>
+</head>
+<body>
+<div class="bg-layer" id="bgLayer"></div>
+<div class="center" id="root">
+    <svg class="ring-wrap" viewBox="0 0 54 54">
+        <circle class="ring-track" cx="27" cy="27" r="24"/>
+        <circle class="ring-progress" id="ring" cx="27" cy="27" r="24"/>
+        <circle class="ring-dot" id="dot" cx="27" cy="27"/>
+        <polyline class="ring-check" id="check" points="18,28 24,34 36,22"/>
+    </svg>
+    <div class="brand">UPDATING HARKHUF</div>
+    <div class="bar-wrap">
+        <div class="bar-track"><div class="bar-fill" id="fill"></div></div>
+        <div class="pct" id="pct"></div>
+    </div>
+    <div class="retry-area"><div class="retry-text" id="retry">tap to retry</div></div>
+</div>
+<script>
+const fill = document.getElementById('fill');
+const pct = document.getElementById('pct');
+const ring = document.getElementById('ring');
+const dot = document.getElementById('dot');
+const check = document.getElementById('check');
+const retry = document.getElementById('retry');
+const root = document.getElementById('root');
+const CIRC = 150.8;
+
+(function() {
+    const bg = document.getElementById('bgLayer');
+    for (let i = 0; i < 11; i++) {
+        const d = document.createElement('div');
+        d.className = 'float-box';
+        const s = 14 + Math.random() * 42;
+        d.style.width = s + 'px';
+        d.style.height = s + 'px';
+        d.style.left = Math.random() * 100 + '%';
+        d.style.animationDuration = (22 + Math.random() * 32) + 's';
+        d.style.animationDelay = (-Math.random() * 40) + 's';
+        bg.appendChild(d);
+    }
+})();
+
+let lastPct = -1;
+let lastMoveTime = Date.now();
+let stallTimer = setInterval(() => {
+    if (Date.now() - lastMoveTime > 30000 && lastPct < 100 && lastPct > 0) {
+        retry.classList.add('visible');
+    }
+}, 4000);
+
+retry.addEventListener('click', () => {
+    window.parent.postMessage({ type: 'genomUpdaterResponse', action: 'retry' }, '*');
+    retry.classList.remove('visible');
+    root.classList.remove('error-mode');
+});
+
+function showProgress(percent) {
+    const p = Math.max(0, Math.min(100, percent));
+    fill.style.width = p + '%';
+    ring.style.strokeDashoffset = CIRC - (p / 100) * CIRC;
+    if (p > 0) {
+        dot.classList.add('active');
+        pct.classList.add('visible');
+        pct.textContent = Math.round(p) + '%';
+    }
+    if (Math.round(p) !== Math.round(lastPct)) {
+        lastPct = p;
+        lastMoveTime = Date.now();
+        retry.classList.remove('visible');
+    }
+}
+
+window.addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'genomUpdater') return;
+    switch (e.data.event) {
+        case 'start': dot.classList.add('active'); break;
+        case 'progress': showProgress(e.data.percent || 0); break;
+        case 'complete':
+            clearInterval(stallTimer);
+            showProgress(100);
+            setTimeout(() => { dot.classList.remove('active'); check.classList.add('drawn'); pct.classList.remove('visible'); }, 200);
+            break;
+        case 'error':
+            dot.classList.remove('active');
+            root.classList.add('error-mode');
+            retry.classList.add('visible');
+            break;
+    }
+});
+</script>
+</body>
+</html>

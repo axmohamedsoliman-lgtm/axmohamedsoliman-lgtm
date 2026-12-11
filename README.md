@@ -14,7 +14,7 @@
 
 I don't build CRUD apps. I build systems — full-stack, end-to-end, designed to solve real problems that most developers wouldn't know where to start.
 
-Seven shipped applications. One proprietary runtime. All production code.
+Eight shipped applications. One proprietary runtime. All production code.
 
 ---
 
@@ -101,11 +101,23 @@ Full clinic management system — patients, appointments, billing, PDF reports, 
 <td width="50%" valign="top">
 
 ### ⚙️ [Genom Runtime](https://github.com/axmohamedsoliman-lgtm/Genom-Runtime)
-The proprietary runtime powering all 7 apps. Turns any web application into a native experience — hardware-accelerated, full native API access, zero user-visible seams.
+The proprietary runtime powering all 8 apps. Turns any web application into a native experience — hardware-accelerated, full native API access, zero user-visible seams.
 
 `Java` `TypeScript` `Python` `Android` `Windows`
 
 **[→ Showcase](https://genom-showcase.pages.dev/)**
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 🗺️ [Harkhuf Map](https://github.com/axmohamedsoliman-lgtm/axmohamedsoliman-lgtm/tree/main/Harkhuf-Map)
+Offline-first map and navigation for Egypt, built for the Genom Android runtime. Bundles local map data and libraries, with live GPS, compact offline road routing, Walk pickup zones, and Google Maps link support.
+
+`JavaScript` `Android` `MapLibre GL` `WebView` `Offline Maps`
+
+**[→ Application source](https://github.com/axmohamedsoliman-lgtm/axmohamedsoliman-lgtm/tree/main/Harkhuf-Map)**
 
 </td>
 </tr>

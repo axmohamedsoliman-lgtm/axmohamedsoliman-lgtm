@@ -1,0 +1,211 @@
+{
+  "version": "2.0.0",
+  "region": "Egypt",
+  "corridors": [
+    {
+      "id": "hosary_october",
+      "name": "6th of October / Hosary Axis",
+      "mode": "microbus",
+      "fareEgp": 12,
+      "stops": ["giza_square", "remaya", "hosary", "juhayna", "csc", "o6u", "must"]
+    },
+    {
+      "id": "ring_west",
+      "name": "Ring Rd West / Moneeb ↔ October",
+      "mode": "microbus",
+      "fareEgp": 15,
+      "stops": ["moneeb", "remaya", "csc", "msa"]
+    },
+    {
+      "id": "mehwar_lebanon",
+      "name": "26th of July Mehwar (Lebanon Sq ↔ Juhayna)",
+      "mode": "microbus",
+      "fareEgp": 14,
+      "stops": ["lebanon_sq", "hyper", "juhayna", "nile_u"]
+    },
+    {
+      "id": "metro_m2",
+      "name": "Cairo Metro Line 2",
+      "mode": "metro",
+      "fareEgp": 10,
+      "stops": ["ramses", "attaba", "sadat", "dokki", "cairo_u", "giza_square", "moneeb"]
+    },
+    {
+      "id": "metro_m3_lrt",
+      "name": "Metro Line 3 + LRT East",
+      "mode": "metro",
+      "fareEgp": 15,
+      "stops": ["attaba", "nasr_city", "adly_mansour", "bue", "madinaty"]
+    }
+  ],
+  "hubs": [
+    {
+      "id": "hosary",
+      "name": "Al-Hosary Square / ميدان الحصري",
+      "lat": 29.9726,
+      "lon": 30.9438,
+      "kind": "hub",
+      "hint": "Central 6th of October microbus hub. Stand on the mosque-side bays for Culture & Science City (11th District), O6U, or Giza."
+    },
+    {
+      "id": "juhayna",
+      "name": "Juhayna Square / ميدان جهينة",
+      "lat": 30.0155,
+      "lon": 30.9746,
+      "kind": "intersection",
+      "hint": "Major open-road junction: Mall of Arabia side for Mehwar/Lebanon Sq; Oasis Rd side for Hosary, MUST, and CSC."
+    },
+    {
+      "id": "remaya",
+      "name": "Remaya Square / ميدان الرماية",
+      "lat": 29.9922,
+      "lon": 31.1235,
+      "kind": "intersection",
+      "hint": "Fayoum/Wahat Rd fork. Hail October / Wahat microbuses along the west exit past the roundabout."
+    },
+    {
+      "id": "giza_square",
+      "name": "Giza Square / ميدان الجيزة",
+      "lat": 30.0131,
+      "lon": 31.2089,
+      "kind": "hub",
+      "hint": "Metro M2 transfer + microbuses under the flyover toward Remaya, Pyramids Gardens, and 6th of October."
+    },
+    {
+      "id": "moneeb",
+      "name": "El-Moneeb / المنيب",
+      "lat": 29.9815,
+      "lon": 31.2116,
+      "kind": "hub",
+      "hint": "M2 southern terminus + Ring Road microbus station (October, Maadi, Autostrad, Upper Egypt)."
+    },
+    {
+      "id": "lebanon_sq",
+      "name": "Lebanon Square / ميدان لبنان",
+      "lat": 30.0609,
+      "lon": 31.1932,
+      "kind": "intersection",
+      "hint": "26th of July Mehwar ramp: microbuses to Hyper One, Sheikh Zayed, Juhayna, and Nile University."
+    },
+    {
+      "id": "hyper",
+      "name": "Hyper One / هايبر وان",
+      "lat": 30.0256,
+      "lon": 31.0153,
+      "kind": "intersection",
+      "hint": "Sheikh Zayed / Mehwar drop-off & hail point for Nile University, Juhayna, and Lebanon Square."
+    },
+    {
+      "id": "ramses",
+      "name": "Ramses Square / ميدان رمسيس",
+      "lat": 30.0626,
+      "lon": 31.2464,
+      "kind": "hub",
+      "hint": "Main rail + Metro M1/M2 interchange + regional microbuses across Cairo & Delta."
+    },
+    {
+      "id": "attaba",
+      "name": "Attaba / العتبة",
+      "lat": 30.0524,
+      "lon": 31.2469,
+      "kind": "hub",
+      "hint": "Metro M2 / M3 interchange."
+    },
+    {
+      "id": "sadat",
+      "name": "Tahrir (Sadat) / التحرير",
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "kind": "hub",
+      "hint": "Metro M1 / M2 interchange + Abdel Moneim Riad bus terminal."
+    },
+    {
+      "id": "dokki",
+      "name": "Dokki / الدقي",
+      "lat": 30.0385,
+      "lon": 31.2121,
+      "kind": "hub",
+      "hint": "Metro M2 + Tahreer St microbuses."
+    },
+    {
+      "id": "adly_mansour",
+      "name": "Adly Mansour / عدلي منصور",
+      "lat": 30.1469,
+      "lon": 31.4215,
+      "kind": "hub",
+      "hint": "East Cairo mega-hub: Metro M3, LRT to New Capital / BUE / Madinaty, and Suez Rd buses."
+    },
+    {
+      "id": "nasr_city",
+      "name": "Nasr City / عباس العقاد",
+      "lat": 30.0566,
+      "lon": 31.3301,
+      "kind": "intersection",
+      "hint": "Major East Cairo arterial junction for New Cairo, Ring Rd, and Ramses."
+    },
+    {
+      "id": "csc",
+      "name": "Culture & Science City / مدينة الثقافة والعلوم",
+      "lat": 29.9555,
+      "lon": 30.9142,
+      "kind": "university",
+      "hint": "11th District, 6th of October. Reach via Hosary Square (11th District / CSC microbus, ~6 EGP) or Wahat Rd."
+    },
+    {
+      "id": "o6u",
+      "name": "6th of October University / جامعة 6 أكتوبر",
+      "lat": 29.9751,
+      "lon": 30.9474,
+      "kind": "university",
+      "hint": "Central Axis near Hosary Square."
+    },
+    {
+      "id": "must",
+      "name": "MUST University / جامعة مصر للعلوم والتكنولوجيا",
+      "lat": 29.9955,
+      "lon": 30.9656,
+      "kind": "university",
+      "hint": "Al-Motamayez District, 26th of July Axis."
+    },
+    {
+      "id": "msa",
+      "name": "MSA University / جامعة أكتوبر للعلوم الحديثة",
+      "lat": 29.9543,
+      "lon": 30.9574,
+      "kind": "university",
+      "hint": "Wahat Rd & 26th of July intersection."
+    },
+    {
+      "id": "nile_u",
+      "name": "Nile University / جامعة النيل",
+      "lat": 30.0678,
+      "lon": 31.0203,
+      "kind": "university",
+      "hint": "Juhayna / Sheikh Zayed Mehwar corridor."
+    },
+    {
+      "id": "cairo_u",
+      "name": "Cairo University / جامعة القاهرة",
+      "lat": 30.0273,
+      "lon": 31.2089,
+      "kind": "university",
+      "hint": "Direct Metro M2 station (Cairo University)."
+    },
+    {
+      "id": "bue",
+      "name": "British University in Egypt (BUE)",
+      "lat": 30.1180,
+      "lon": 31.6062,
+      "kind": "university",
+      "hint": "El Shorouk — LRT from Adly Mansour or Suez Rd microbuses."
+    },
+    {
+      "id": "madinaty",
+      "name": "Madinaty Gate / مدينتي",
+      "lat": 30.1072,
+      "lon": 31.6419,
+      "kind": "hub",
+      "hint": "Suez Rd Gate — direct buses to Adly Mansour / Saray El-Qobba."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B0D12" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Harkhuf</title>
+    <link rel="stylesheet" href="lib/maplibre-gl.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="map"></div>
+
+      <!-- Top Bar (Search Mode vs Active Tracking Mode) -->
+      <header class="top-bar">
+        <div class="search-box" id="search-box">
+          <span class="search-emblem" aria-hidden="true">✦</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Where to? / Paste Google Maps link"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Search destination or paste Google Maps link"
+          />
+          <button id="btn-clear-search" class="icon-btn hidden" title="Clear" aria-label="Clear search">✕</button>
+        </div>
+
+        <section id="tracking-hud" class="tracking-hud hidden" aria-label="Trip progress">
+          <div class="tracking-hud-top">
+            <div class="tracking-metric">
+              <span id="track-distance" class="track-distance">—</span>
+              <span class="track-caption">remaining</span>
+            </div>
+            <div class="tracking-metric tracking-eta">
+              <span id="track-eta" class="track-eta-value">—</span>
+              <span class="track-caption">arrival</span>
+            </div>
+            <button id="btn-stop-tracking" class="stop-btn" aria-label="Stop navigation">Stop</button>
+          </div>
+          <div class="track-progress-row">
+            <span id="track-progress-label">Calculating progress…</span>
+            <span id="track-progress-percent">—</span>
+          </div>
+          <div
+            id="track-progress"
+            class="track-progress"
+            role="progressbar"
+            aria-label="Trip progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="track-progress-fill" class="track-progress-fill"></span>
+          </div>
+        </section>
+
+        <!-- Live Speed & Compass Telemetry Pill -->
+        <div id="telemetry-pill" class="telemetry-pill hidden">
+          <span id="tel-speed">0 km/h</span>
+          <span class="tel-sep">•</span>
+          <span id="tel-bearing">N 0°</span>
+        </div>
+
+        <!-- Aggressive GPS Permission / Disabled Alert -->
+        <div id="gps-alert" class="gps-alert hidden" role="alert">
+          <div class="gps-alert-text">
+            <strong id="gps-alert-title">Location Required</strong>
+            <span id="gps-alert-desc">Enable GPS &amp; grant location permission for live positioning.</span>
+          </div>
+          <button id="btn-gps-retry" class="gps-alert-btn">Enable</button>
+        </div>
+
+        <!-- Search Results + Recent & Frequent History -->
+        <div id="search-results" class="search-results hidden">
+          <div id="quick-slots" class="quick-slots hidden"></div>
+          <div id="search-list"></div>
+        </div>
+      </header>
+
+      <!-- Minimal Bottom-Right Saved Places / Zone Button -->
+      <div class="fab-stack">
+        <button id="btn-menu" class="fab" title="Saved Places &amp; Breadcrumbs" aria-label="Saved Places">★</button>
+      </div>
+
+      <!-- Saved Places / Breadcrumbs Sheet -->
+      <section id="places-sheet" class="sheet hidden" aria-label="Saved Places">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div>
+            <h2 class="sheet-title">Saved &amp; Breadcrumbs</h2>
+            <p class="sheet-sub" id="places-sub">Long-tap anywhere on map to pin or go</p>
+          </div>
+          <button id="btn-close-places" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="save-actions">
+          <button id="btn-save-home" class="chip-btn">⌂ Set Home Here</button>
+          <button id="btn-save-work" class="chip-btn">◈ Set Work/Uni Here</button>
+          <button id="btn-save-fav" class="chip-btn chip-accent">+ Save Spot</button>
+          <button id="btn-drop-crumb" class="chip-btn">● Drop Breadcrumb</button>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+
+      <!-- Route Preview Sheet (Walk First, Drive Second + Start Button) -->
+      <section id="route-sheet" class="sheet hidden" aria-label="Route Guidance">
+        <div class="sheet-handle"></div>
+        <div class="route-header">
+          <div>
+            <h2 id="route-title" class="route-title">—</h2>
+            <div id="route-meta" class="route-meta">—</div>
+          </div>
+          <button id="btn-clear-route" class="icon-btn" aria-label="Close route">✕</button>
+        </div>
+        <div class="mode-tabs two-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="walk">Walk</button>
+          <button class="mode-tab" data-mode="drive">Drive</button>
+        </div>
+        <div id="route-steps" class="route-steps"></div>
+        <button id="btn-start-tracking" class="start-btn">Start</button>
+      </section>
+
+      <!-- Long-Tap Anywhere 2-Action Sheet -->
+      <div id="longtap-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h3 id="longtap-title">Selected Location</h3>
+          <p id="longtap-coords" class="modal-sub">—</p>
+          <div class="modal-actions two-actions">
+            <button id="btn-longtap-save" class="chip-btn">Save / Breadcrumb</button>
+            <button id="btn-longtap-go" class="chip-btn chip-accent">Go To</button>
+          </div>
+          <button id="btn-longtap-cancel" class="chip-btn full-btn">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Save Custom Spot Modal (with Flag / Urgent Bolt / Star Icons) -->
+      <div id="save-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h3 id="save-modal-heading">Save Location</h3>
+          <input id="save-name-input" type="text" placeholder="e.g., My Garden, Urgent Stop..." maxlength="48" />
+          <div class="icon-picker" id="icon-picker">
+            <button type="button" class="icon-choice active" data-icon="flag">⚑ Flag</button>
+            <button type="button" class="icon-choice" data-icon="bolt">⚡ Urgent</button>
+            <button type="button" class="icon-choice" data-icon="star">★ Star</button>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-save-cancel" class="chip-btn">Cancel</button>
+            <button id="btn-save-confirm" class="chip-btn chip-accent">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Zone / Pin Management Modal -->
+      <div id="manage-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h3 id="manage-title">Saved Spot</h3>
+          <input id="manage-name-input" type="text" maxlength="48" />
+          <div class="icon-picker" id="manage-icon-picker">
+            <button type="button" class="icon-choice" data-icon="flag">⚑ Flag</button>
+            <button type="button" class="icon-choice" data-icon="bolt">⚡ Urgent</button>
+            <button type="button" class="icon-choice" data-icon="star">★ Star</button>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-manage-delete" class="chip-btn danger-btn">Delete</button>
+            <button id="btn-manage-save" class="chip-btn">Update</button>
+            <button id="btn-manage-go" class="chip-btn chip-accent">Go To</button>
+          </div>
+          <button id="btn-manage-close" class="chip-btn full-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="lib/pmtiles.js?v=9"></script>
+    <script src="lib/maplibre-gl.js?v=9"></script>
+    <script src="personal_store.js?v=9"></script>
+    <script src="binary_router.js?v=9"></script>
+    <script src="google_maps_links.js?v=9"></script>
+    <script src="tracking_mode.js?v=9"></script>
+    <script src="app.js?v=9"></script>
+  </body>
+</html>
