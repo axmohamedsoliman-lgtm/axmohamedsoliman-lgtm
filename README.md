@@ -112,12 +112,12 @@ The proprietary runtime powering all 8 apps. Turns any web application into a na
 <tr>
 <td colspan="2" valign="top">
 
-### 🗺️ [Harkhuf Map](https://github.com/axmohamedsoliman-lgtm/axmohamedsoliman-lgtm/tree/main/Harkhuf-Map)
+### 🗺️ [Harkhuf Map](https://github.com/axmohamedsoliman-lgtm/Hurkuf-map)
 Offline-first map and navigation for Egypt, built for the Genom Android runtime. Bundles local map data and libraries, with live GPS, compact offline road routing, Walk pickup zones, and Google Maps link support.
 
 `JavaScript` `Android` `MapLibre GL` `WebView` `Offline Maps`
 
-**[→ Application source](https://github.com/axmohamedsoliman-lgtm/axmohamedsoliman-lgtm/tree/main/Harkhuf-Map)**
+**[→ Application source](https://github.com/axmohamedsoliman-lgtm/Hurkuf-map)**
 
 </td>
 </tr>
