@@ -14,13 +14,25 @@
 
 I don't build CRUD apps. I build systems — full-stack, end-to-end, designed to solve real problems that most developers wouldn't know where to start.
 
-Eight shipped applications. One proprietary runtime. All production code.
+Nine shipped applications. One proprietary runtime. All production code.
 
 ---
 
 ## Projects
 
 <table>
+<tr>
+<td colspan="2" valign="top">
+
+### 🩺 [Clinic Booking Assistant](https://github.com/axmohamedsoliman-lgtm/clinic-booking-assistant)
+Bilingual English/Arabic clinic receptionist with document-grounded answers and citations, real schedule lookup, and appointment booking only after patient confirmation. Built with FastAPI, SQLite FTS5, and Gemini's OpenAI-compatible API. Uses a fictional clinic and is an educational prototype, not a medical system.
+
+`Python` `FastAPI` `Gemini API` `SQLite` `RAG` `Arabic RTL`
+
+**[→ Project showcase](https://genom-showcase.pages.dev/applications/clinic-booking-assistant/)** · **[Source](https://github.com/axmohamedsoliman-lgtm/clinic-booking-assistant)**
+
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 
@@ -131,7 +143,7 @@ Offline-first map and navigation for Egypt, built for the Genom Android runtime.
 **Frontend:** Vite · React Native · PlayCanvas · Canvas API · Web Audio API  
 **Backend:** Flask · Node.js · Express · Python HTTP  
 **Mobile:** Android SDK (Java) · JNI · Native Module Development  
-**AI/ML:** llama.cpp · On-Device LLMs · GGUF · Embeddings  
+**AI/ML:** Gemini API · RAG · Citation-checked retrieval · llama.cpp · On-Device LLMs · GGUF · Embeddings<br>
 **Data:** Supabase · SQLite  
 **Security:** Fernet · AES-256 · PBKDF2HMAC · SHA-256  
 **Tooling:** PowerShell · Bash · PyInstaller · Git  
@@ -140,6 +152,6 @@ Offline-first map and navigation for Egypt, built for the Genom Android runtime.
 
 <div align="center">
 
-**→ [See all 7 applications live at the portfolio](https://genom-showcase.pages.dev/)**
+**→ [See all 8 featured applications at the portfolio](https://genom-showcase.pages.dev/)**
 
 </div>
