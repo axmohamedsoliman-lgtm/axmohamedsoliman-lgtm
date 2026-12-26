@@ -24,6 +24,18 @@ Nine shipped applications. One proprietary runtime. All production code.
 <tr>
 <td colspan="2" valign="top">
 
+### ✨ [Nahtani Animation Studio](https://github.com/axmohamedsoliman-lgtm/nahtani-showcase)
+Zero-sprite 2D vector character rigging, inverse kinematics, and real-time physics studio powered by a custom **Rust/WASM + WebGL2** engine. Features unified group outlines, closed-loop polyfills, sticky cloth bindings, Verlet hair noodle strands, FFD soft-body chest/hip gizmos, Motion Lab keyframe timeline, and an isolated AI Agent Authoring API.
+
+`Rust` `WebAssembly` `WebGL2` `JavaScript` `Inverse Kinematics` `Verlet Physics` `AI Agent Tooling`
+
+**[→ Live WASM Showcase](https://axmohamedsoliman-lgtm.github.io/nahtani-showcase/)** · **[→ Portfolio Showcase](https://genom-showcase.pages.dev/applications/nahtani/)** · **[Source & Screenshots](https://github.com/axmohamedsoliman-lgtm/nahtani-showcase)**
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
 ### 🩺 [Clinic Booking Assistant](https://github.com/axmohamedsoliman-lgtm/clinic-booking-assistant)
 Bilingual English/Arabic clinic receptionist with document-grounded answers and citations, real schedule lookup, and appointment booking only after patient confirmation. Built with FastAPI, SQLite FTS5, and Gemini's OpenAI-compatible API. Uses a fictional clinic and is an educational prototype, not a medical system.
 
@@ -139,8 +151,8 @@ Offline-first map and navigation for Egypt, built for the Genom Android runtime.
 
 ## Stack
 
-**Languages:** JavaScript · TypeScript · Java · Python · HTML/CSS  
-**Frontend:** Vite · React Native · PlayCanvas · Canvas API · Web Audio API  
+**Languages:** Rust · JavaScript · TypeScript · Java · Python · HTML/CSS  
+**Graphics & Runtime:** WebAssembly (wasm-pack) · WebGL2 · PlayCanvas · Canvas API · Web Audio API  
 **Backend:** Flask · Node.js · Express · Python HTTP  
 **Mobile:** Android SDK (Java) · JNI · Native Module Development  
 **AI/ML:** Gemini API · RAG · Citation-checked retrieval · llama.cpp · On-Device LLMs · GGUF · Embeddings<br>
